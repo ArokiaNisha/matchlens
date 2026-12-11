@@ -1,0 +1,33 @@
+{# Shared by the profile page and the resume review page. Expects: p, skills_csv, roles_csv, locs_csv, countries_csv, edu_lines, exp_lines, conf (optional) #}
+{% macro badge(field) %}
+  {% if conf %}
+    {% set c = conf.get(field, "missing") %}
+    {% if c == "high" %}<span class="chip bg-green-100 text-green-800">found in resume</span>
+    {% elif c == "medium" %}<span class="chip bg-amber-100 text-amber-800">please check</span>
+    {% elif c == "low" %}<span class="chip bg-red-100 text-red-800">low confidence</span>
+    {% else %}<span class="chip bg-slate-200 text-slate-700">not found: add it</span>{% endif %}
+  {% endif %}
+{% endmacro %}
+{% set input = "mt-1 w-full border border-slate-300 rounded px-3 py-2 text-sm" %}
+<div class="grid md:grid-cols-2 gap-4">
+  <label class="block text-sm">Name {{ badge("full_name") }}<input name="full_name" value="{{ p.full_name or '' }}" class="{{ input }}"></label>
+  <label class="block text-sm">Years of experience {{ badge("years_experience") }}<input name="years_experience" type="number" step="0.5" min="0" max="50" value="{{ p.years_experience if p.years_experience is not none else '' }}" class="{{ input }}"></label>
+</div>
+<label class="block text-sm mt-4">Skills (comma separated) {{ badge("skills") }}
+  <input name="skills" value="{{ skills_csv }}" class="{{ input }}" placeholder="python, fastapi, sql"></label>
+<div class="grid md:grid-cols-2 gap-4 mt-4">
+  <label class="block text-sm">Roles you want {{ badge("preferred_roles") }}<input name="preferred_roles" value="{{ roles_csv }}" class="{{ input }}" placeholder="Backend Engineer, Data Analyst"></label>
+  <label class="block text-sm">Preferred cities {{ badge("preferred_locations") }}<input name="preferred_locations" value="{{ locs_csv }}" class="{{ input }}" placeholder="Pune, Bengaluru"></label>
+</div>
+<div class="grid md:grid-cols-3 gap-4 mt-4 items-end">
+  <label class="block text-sm">Minimum salary (LPA) {{ badge("salary_min_lpa") }}<input name="salary_min_lpa" type="number" step="0.5" min="0" value="{{ p.salary_min_lpa if p.salary_min_lpa is not none else '' }}" class="{{ input }}"></label>
+  <label class="block text-sm">Authorized to work in<input name="authorized_countries" value="{{ countries_csv }}" class="{{ input }}"></label>
+  <div class="text-sm space-y-1">
+    <label class="flex items-center gap-2"><input type="checkbox" name="remote_ok" {{ "checked" if p.remote_ok }}> Remote is fine</label>
+    <label class="flex items-center gap-2"><input type="checkbox" name="salary_floor_hard" {{ "checked" if p.salary_floor_hard }}> Salary minimum is strict</label>
+  </div>
+</div>
+<label class="block text-sm mt-4">Education, one per line: degree | field | institution | year {{ badge("education") }}
+  <textarea name="education" rows="2" class="{{ input }}">{{ edu_lines }}</textarea></label>
+<label class="block text-sm mt-4">Experience, one per line: title | company | start | end | summary {{ badge("experience") }}
+  <textarea name="experience" rows="3" class="{{ input }}">{{ exp_lines }}</textarea></label>

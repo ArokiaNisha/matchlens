@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/admin" class="text-sm text-indigo-600">&larr; Admin</a>
+<h1 class="mt-2 text-xl font-semibold">Label pairs: {{ ds.name }} v{{ ds.version }}</h1>
+{% if not nxt %}
+  <p class="mt-4 bg-green-50 border border-green-200 rounded p-4">All pairs are human-labeled.</p>
+{% else %}
+<p class="text-sm text-slate-500">Rubric: <b>2</b> = you would tell this candidate to apply today. <b>1</b> = plausible but a notable gap (skills, seniority, location). <b>0</b> = wrong role or clearly unsuitable. Judge the job, not the system's rank.</p>
+<div class="mt-4 grid md:grid-cols-2 gap-4 text-sm">
+  <section class="bg-white border rounded-lg p-4">
+    <div class="text-xs uppercase text-slate-400">Candidate · {{ nxt.persona_key }}</div>
+    <dl class="mt-2 space-y-1">
+      <div><dt class="inline text-slate-500">Skills:</dt> {{ nxt.candidate.skills | join(", ") }}</div>
+      <div><dt class="inline text-slate-500">Experience:</dt> {{ nxt.candidate.years_experience }} years</div>
+      <div><dt class="inline text-slate-500">Wants:</dt> {{ nxt.candidate.preferred_roles | join(", ") }}</div>
+      <div><dt class="inline text-slate-500">Cities:</dt> {{ nxt.candidate.preferred_locations | join(", ") or "any" }} {% if nxt.candidate.remote_ok %}(remote ok){% endif %}</div>
+      <div><dt class="inline text-slate-500">Min salary:</dt> {{ nxt.candidate.salary_min_lpa }} LPA{% if nxt.candidate.salary_floor_hard %} (strict){% endif %}</div>
+    </dl>
+  </section>
+  <section class="bg-white border rounded-lg p-4">
+    <div class="text-xs uppercase text-slate-400">Job</div>
+    <div class="mt-1 font-medium">{{ nxt.job.title }} · {{ nxt.job.company }}</div>
+    <div class="text-slate-600">{{ nxt.job.city }} · {{ nxt.job.remote_type }} · {{ nxt.job.salary_min_lpa }}-{{ nxt.job.salary_max_lpa }} LPA · {{ nxt.job.min_years }}-{{ nxt.job.max_years }} yrs</div>
+    <div class="mt-1">Required: {{ nxt.job.required_skills | join(", ") }}</div>
+    <div>Nice: {{ nxt.job.nice_skills | join(", ") }}</div>
+  </section>
+</div>
+<form method="post" action="/admin/label/{{ nxt.pair_id }}" class="mt-4 flex gap-3">
+  <input type="hidden" name="dataset_id" value="{{ ds.id }}">
+  <button name="label" value="2" class="px-5 py-2 rounded bg-green-600 text-white">2 · Relevant</button>
+  <button name="label" value="1" class="px-5 py-2 rounded bg-amber-500 text-white">1 · Partial</button>
+  <button name="label" value="0" class="px-5 py-2 rounded bg-slate-700 text-white">0 · Irrelevant</button>
+</form>
+{% endif %}
+{% endblock %}

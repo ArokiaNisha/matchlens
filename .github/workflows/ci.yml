@@ -1,0 +1,27 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: matchlens, POSTGRES_PASSWORD: matchlens, POSTGRES_DB: matchlens_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U matchlens" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://matchlens:matchlens@localhost:5432/matchlens_test
+      VECTOR_BACKEND: pgvector   # exercises the real pgvector SQL path, including the HNSW migration
+      EMBEDDER: hash             # no model download in CI
+      LLM_PROVIDER: fake
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q

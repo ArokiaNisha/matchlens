@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="panel" {% if r.status in ("uploaded", "parsing") %}hx-get="/app/resume/{{ r.id }}" hx-trigger="every 2s" hx-select="#panel" hx-target="#panel" hx-swap="outerHTML"{% endif %}>
+{% if r.status in ("uploaded", "parsing") %}
+  <div class="bg-white border border-slate-200 rounded-lg p-8 text-center">
+    <div class="animate-pulse text-slate-600">Reading your resume…</div>
+    <p class="text-xs text-slate-400 mt-2">This usually takes a few seconds.</p>
+  </div>
+{% elif r.status == "failed" %}
+  <div class="bg-white border border-red-200 rounded-lg p-6">
+    <h2 class="font-semibold text-red-700">We could not parse this resume</h2>
+    <p class="text-sm mt-1">{{ r.error }}</p>
+    <a class="text-indigo-600 text-sm underline" href="/app">Fill in your profile by hand instead</a>
+  </div>
+{% else %}
+  <div class="bg-white border border-slate-200 rounded-lg p-5">
+    <h2 class="font-semibold">Check what we found</h2>
+    <p class="text-sm text-slate-500 mt-1">Parsed with the {{ "AI model" if r.parser == "llm" else "rule-based parser" }}. Green means the value appears in your resume. Fix anything wrong; your corrections are saved.</p>
+    {% if r.error %}<p class="mt-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded p-2">{{ r.error }}</p>{% endif %}
+    <form method="post" action="/app/resume/{{ r.id }}/review" class="mt-4">
+      {% include "_profile_form.html" %}
+      <button class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded text-sm hover:bg-indigo-700">Looks right, save profile</button>
+    </form>
+  </div>
+{% endif %}
+</div>
+{% endblock %}

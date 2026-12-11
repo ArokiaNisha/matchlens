@@ -1,0 +1,10 @@
+<div id="fb-{{ rec_id }}" class="mt-3 pt-3 border-t border-slate-100">
+  <form hx-post="/app/rec/{{ rec_id }}/feedback" hx-target="#fb-{{ rec_id }}" hx-swap="outerHTML" class="flex flex-wrap items-center gap-2 text-sm">
+    <span class="text-slate-500">Is this relevant?</span>
+    {% for val, text, on in [("relevant", "Relevant", "bg-green-600 text-white border-green-600"), ("partial", "Partly", "bg-amber-500 text-white border-amber-500"), ("not_relevant", "Not relevant", "bg-slate-700 text-white border-slate-700")] %}
+      <button name="label" value="{{ val }}" class="px-3 py-1 rounded-full border {{ on if row and row.label == val else 'border-slate-300 hover:bg-slate-100' }}">{{ text }}</button>
+    {% endfor %}
+    <input name="reason" value="{{ row.reason if row and row.reason else '' }}" placeholder="Why? (optional)" maxlength="500" class="flex-1 min-w-[10rem] border border-slate-300 rounded px-2 py-1">
+    {% if row and row.label %}<span class="text-xs text-green-700">Saved. Thank you.</span>{% endif %}
+  </form>
+</div>

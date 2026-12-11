@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="javascript:history.back()" class="text-sm text-indigo-600">&larr; Back to matches</a>
+<article class="mt-3 bg-white border border-slate-200 rounded-lg p-6">
+  <h1 class="text-xl font-semibold">{{ job.title }}</h1>
+  <div class="text-sm text-slate-600">{{ job.company }} · {{ job.city }}, {{ job.country }} · {{ job.remote_type }}
+    {% if job.salary_min_lpa %}· {{ "%g"|format(job.salary_min_lpa) }}-{{ "%g"|format(job.salary_max_lpa) }} LPA{% endif %}</div>
+  <div class="mt-3 flex flex-wrap gap-1">{% for s in job.required_skills %}<span class="chip bg-indigo-50 text-indigo-800">{{ s }}</span>{% endfor %}
+    {% for s in job.nice_skills %}<span class="chip bg-slate-100 text-slate-600">{{ s }} (nice)</span>{% endfor %}</div>
+  <pre class="mt-4 whitespace-pre-wrap text-sm font-sans text-slate-700">{{ job.description }}</pre>
+  <p class="mt-4 text-xs text-slate-400">Synthetic posting for demonstration.</p>
+</article>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MatchLens{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <link rel="stylesheet" href="/static/site.css">
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .chip { display:inline-block; padding:2px 8px; border-radius:9999px; font-size:12px; line-height:18px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-slate-900"><img src="/static/img/logo.svg" alt="" class="w-7 h-7"><span>Match<span class="text-indigo-600">Lens</span></span></a>
+    <nav class="flex items-center gap-4 text-sm">
+      {% if user %}
+        <a href="/app" class="hover:text-indigo-600">My profile</a>
+        {% if user.is_admin %}<a href="/admin" class="hover:text-indigo-600">Admin</a>{% endif %}
+        <form method="post" action="/logout"><button class="text-slate-500 hover:text-slate-900">Sign out</button></form>
+      {% else %}
+        <a href="/login" class="hover:text-indigo-600">Sign in</a>
+        <a href="/register" class="btn-primary !py-1.5 !px-3 !rounded-md text-sm">Get started</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="max-w-5xl mx-auto px-4 py-8">
+  {% block content %}{% endblock %}
+</main>
+<footer class="max-w-5xl mx-auto px-4 pb-10 text-xs text-slate-400">
+  Jobs in this demo are synthetic. You are testing match quality, not applying for real roles.
+</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-label="A resume turning into ranked job matches with scores">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#e0e7ff"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#312e81" flood-opacity="0.15"/></filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6366f1"/></marker>
+  </defs>
+  <path d="M60 80C90 10 250 -10 360 30C470 70 560 130 540 250C520 370 400 440 280 430C160 420 20 380 30 250C34 190 40 130 60 80Z" fill="url(#bg)"/>
+  <circle cx="500" cy="60" r="10" fill="#c7d2fe"/><circle cx="40" cy="380" r="7" fill="#ddd6fe"/><circle cx="470" cy="400" r="5" fill="#c7d2fe"/>
+
+  <!-- resume -->
+  <g filter="url(#sh)" transform="translate(36 96)">
+    <rect width="160" height="212" rx="14" fill="#fff"/>
+    <circle cx="36" cy="38" r="18" fill="#c7d2fe"/>
+    <rect x="62" y="26" width="70" height="9" rx="4.5" fill="#1e293b"/>
+    <rect x="62" y="42" width="46" height="7" rx="3.5" fill="#94a3b8"/>
+    <rect x="18" y="74" width="60" height="7" rx="3.5" fill="#6366f1"/>
+    <rect x="18" y="90" width="124" height="6" rx="3" fill="#e2e8f0"/>
+    <rect x="18" y="104" width="110" height="6" rx="3" fill="#e2e8f0"/>
+    <rect x="18" y="118" width="118" height="6" rx="3" fill="#e2e8f0"/>
+    <rect x="18" y="142" width="48" height="7" rx="3.5" fill="#6366f1"/>
+    <rect x="18" y="160" width="38" height="16" rx="8" fill="#dcfce7"/><rect x="62" y="160" width="46" height="16" rx="8" fill="#dcfce7"/><rect x="114" y="160" width="30" height="16" rx="8" fill="#dcfce7"/>
+    <rect x="18" y="182" width="52" height="16" rx="8" fill="#dcfce7"/>
+  </g>
+
+  <path d="M210 205 C 232 205 238 205 262 205" stroke="#6366f1" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" fill="none" marker-end="url(#ar)"/>
+
+  <!-- match cards -->
+  <g filter="url(#sh)" transform="translate(272 56)">
+    <rect width="252" height="92" rx="14" fill="#fff" stroke="#6366f1" stroke-width="2"/>
+    <rect x="16" y="18" width="116" height="10" rx="5" fill="#1e293b"/><rect x="16" y="36" width="84" height="7" rx="3.5" fill="#94a3b8"/>
+    <rect x="16" y="56" width="44" height="16" rx="8" fill="#dcfce7"/><rect x="66" y="56" width="52" height="16" rx="8" fill="#dcfce7"/><rect x="124" y="56" width="40" height="16" rx="8" fill="#fee2e2"/>
+    <circle cx="206" cy="46" r="26" fill="none" stroke="#e0e7ff" stroke-width="7"/>
+    <circle cx="206" cy="46" r="26" fill="none" stroke="url(#ac)" stroke-width="7" stroke-linecap="round" stroke-dasharray="150 164" transform="rotate(-90 206 46)"/>
+    <text x="206" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#4338ca">92</text>
+  </g>
+  <g filter="url(#sh)" transform="translate(292 170)">
+    <rect width="232" height="84" rx="14" fill="#fff"/>
+    <rect x="16" y="16" width="100" height="9" rx="4.5" fill="#334155"/><rect x="16" y="32" width="72" height="7" rx="3.5" fill="#cbd5e1"/>
+    <rect x="16" y="52" width="40" height="15" rx="7.5" fill="#dcfce7"/><rect x="62" y="52" width="48" height="15" rx="7.5" fill="#fef3c7"/>
+    <circle cx="190" cy="42" r="22" fill="none" stroke="#e0e7ff" stroke-width="6"/>
+    <circle cx="190" cy="42" r="22" fill="none" stroke="#818cf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="116 138" transform="rotate(-90 190 42)"/>
+    <text x="190" y="47" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#4f46e5">84</text>
+  </g>
+  <g filter="url(#sh)" transform="translate(312 276)">
+    <rect width="212" height="76" rx="14" fill="#fff"/>
+    <rect x="16" y="14" width="88" height="9" rx="4.5" fill="#475569"/><rect x="16" y="30" width="62" height="7" rx="3.5" fill="#cbd5e1"/>
+    <rect x="16" y="48" width="36" height="14" rx="7" fill="#fef3c7"/><rect x="58" y="48" width="40" height="14" rx="7" fill="#fee2e2"/>
+    <circle cx="172" cy="38" r="20" fill="none" stroke="#e0e7ff" stroke-width="6"/>
+    <circle cx="172" cy="38" r="20" fill="none" stroke="#a5b4fc" stroke-width="6" stroke-linecap="round" stroke-dasharray="89 126" transform="rotate(-90 172 38)"/>
+    <text x="172" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#6366f1">71</text>
+  </g>
+
+  <!-- verified badge -->
+  <g transform="translate(64 330)" filter="url(#sh)">
+    <rect width="150" height="44" rx="22" fill="#fff"/>
+    <circle cx="24" cy="22" r="12" fill="#22c55e"/><path d="M18 22l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="44" y="27" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#166534">Claims verified</text>
+  </g>
+</svg>
